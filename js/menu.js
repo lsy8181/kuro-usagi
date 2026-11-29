@@ -104,7 +104,7 @@
   const sum = (ids) => ids.reduce((s, id) => s + (byId[id] ? byId[id].price : 0), 0);
 
   /* 패키지 구성 상품의 가장 최근 작업물 (portfolio 는 위에 있을수록 최근) */
-  const works = ((D.portfolio || {}).works || []).filter((w) => w.visible !== false && w._images);
+  const works = ((D.portfolio || {}).works || []).filter((w) => w.visible !== false && w._images && !w._locked);
   const catOfItem = {};
   cats.forEach((c) => (c.items || []).forEach((it) => { catOfItem[it.id] = c.portfolio; }));
   function latestWorks(ids) {

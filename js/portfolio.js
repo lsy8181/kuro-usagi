@@ -27,6 +27,9 @@
       '<text x="62" y="386" font-family="monospace" font-size="24" letter-spacing="5" fill="' + t[1] + '">SAMPLE ' + pad2(wi + 1) + "-" + pad2(ii + 1) + "</text></svg>";
     return "data:image/svg+xml," + encodeURIComponent(svg);
   }
+  /* 공개 지정일(openDate) 전인 작업물은 잠금. 방문자 기기의 오늘 날짜와 비교하므로 그날이 되면 자동으로 풀린다 */
+  const now = new Date(), today = now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate());
+  works.forEach((w) => { w._locked = !!w.openDate && today < w.openDate; });
   works.forEach((w, wi) => {
     w._images = (w.images && w.images.length ? w.images : [{}]).map((im, ii) => ({
       src: im.src || sample(w, wi, ii),
@@ -46,6 +49,14 @@
     more.setAttribute("aria-expanded", String(expanded));
     more.textContent = expanded ? "최근 " + LIMIT + "개만 보기" : "모든 포트폴리오 보기 (+" + (all.length - LIMIT) + ")";
     grid.innerHTML = list.map((w) => {
+      if (w._locked) {                     // 잠금 카드: 이미지와 제목을 화면에 넣지 않는다
+        const lc = catOf(w.category), od = window.KU.date(w.openDate);
+        return '<li><div class="frame frame--locked" role="img" aria-label="' + esc(lc.name) + " 작업물, " + esc(od) + ' 공개 예정">' +
+          '<span class="chip"><span class="chip__bar"><b>' + esc(lc.en) + "</b><i>LOCKED</i><em><u></u><u></u><u></u></em></span>" +
+          '<span class="chip__lock"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5" fill="currentColor"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>' +
+          "<b>COMING SOON</b><small>" + esc(od) + " 공개</small></span>" +
+          '<span class="chip__foot"><span class="chip__date">' + esc(od) + '</span><span class="chip__tab"><span>공개 예정</span></span></span></span></div></li>';
+      }
       const n = w._images.length, c = catOf(w.category);
       return '<li><button class="frame" type="button" data-work="' + esc(w.id) + '" aria-label="' + esc(w.title) + " 크게 보기" + (n > 1 ? ", 이미지 " + n + "장" : "") + '">' +
         '<span class="chip"><span class="chip__bar"><b>' + esc(c.en) + "</b>" + (n > 1 ? "<i>" + n + "P</i>" : "") + "<em><u></u><u></u><u></u></em></span>" +
@@ -111,14 +122,14 @@
   grid.addEventListener("click", (e) => {
     const f = e.target.closest("[data-work]");
     if (!f) return;
-    list = works.filter((w) => active === "all" || w.category === active);
+    list = works.filter((w) => !w._locked && (active === "all" || w.category === active));
     wi = list.findIndex((w) => w.id === f.dataset.work); idx = 0; opener = f;
     if (wi < 0) return;
     show();
     if (typeof viewer.showModal === "function") viewer.showModal(); else viewer.setAttribute("open", "");
   });
   window.KU.openWork = (id) => {             // 다른 화면(패키지 슬라이드)에서 작업물 열기
-    list = works; wi = list.findIndex((w) => w.id === id); idx = 0; opener = document.activeElement;
+    list = works.filter((w) => !w._locked); wi = list.findIndex((w) => w.id === id); idx = 0; opener = document.activeElement;
     if (wi < 0) return;
     show();
     if (typeof viewer.showModal === "function") viewer.showModal(); else viewer.setAttribute("open", "");

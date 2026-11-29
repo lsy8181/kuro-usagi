@@ -13,6 +13,9 @@
 
   /* ---------- 날짜 선택기 ---------- */
   const dp = { open: null, y: 0, m: 0 };
+  let hintMonth = "";                        // WORK SLOT 에서 고른 달 "YYYY-MM" (희망 마감일에 미리 채운다)
+  const isDue = (key) => /^f\d+$/.test(key);
+  const hintLabel = () => hintMonth.slice(0, 4) + "년 " + Number(hintMonth.slice(5, 7)) + "월";
   const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
   const iso = (y, m, d) => y + "-" + pad2(m + 1) + "-" + pad2(d);
   const now = () => { const t = new Date(); return { y: t.getFullYear(), m: t.getMonth(), d: t.getDate() }; };
@@ -20,8 +23,8 @@
   function dpHTML(key, label) {
     const v = vals[key] || "", open = dp.open === key;
     let h = '<span class="dp' + (open ? " is-open" : "") + '" data-dp="' + key + '" data-label="' + esc(label) + '">' +
-      '<button class="dp__btn' + (v ? " has-value" : "") + '" type="button" id="dp-' + key + '" data-dp-toggle aria-expanded="' + open + '" aria-haspopup="dialog" aria-label="' + esc(label + (v ? " " + date(v) : " 날짜 선택")) + '">' +
-      CAL + "<span>" + (v ? date(v) : "날짜 선택") + "</span></button>";
+      '<button class="dp__btn' + (v || (hintMonth && isDue(key)) ? " has-value" : "") + '" type="button" id="dp-' + key + '" data-dp-toggle aria-expanded="' + open + '" aria-haspopup="dialog" aria-label="' + esc(label + (v ? " " + date(v) : " 날짜 선택")) + '">' +
+      CAL + "<span>" + (v ? date(v) : hintMonth && isDue(key) ? hintLabel() + " · 날짜 선택" : "날짜 선택") + "</span></button>";
     if (open) {
       const t = now(), first = new Date(dp.y, dp.m, 1).getDay(), days = new Date(dp.y, dp.m + 1, 0).getDate();
       const todayIso = iso(t.y, t.m, t.d), atStart = dp.y === t.y && dp.m === t.m;
@@ -57,7 +60,8 @@
       if (dp.open === key) { dp.open = null; refresh(key, "[data-dp-toggle]"); return; }
       closeDp();
       const v = vals[key], t = now();
-      dp.open = key; dp.y = v ? Number(v.slice(0, 4)) : t.y; dp.m = v ? Number(v.slice(5, 7)) - 1 : t.m;
+      const from = v || (isDue(key) && hintMonth >= iso(t.y, t.m, 1).slice(0, 7) ? hintMonth + "-01" : "");
+      dp.open = key; dp.y = from ? Number(from.slice(0, 4)) : t.y; dp.m = from ? Number(from.slice(5, 7)) - 1 : t.m;
       refresh(key, "[data-dp-toggle]"); return;
     }
     const nav = hit("[data-dp-nav]"), day = hit("[data-dp-day]");
@@ -96,7 +100,7 @@
       let line = (i + 1) + ". " + f.label + " :";
       if (f.auto === "cart") line += cart ? cart.text() : "";
       else if (f.auto === "disclosure") line += " " + discLine;
-      else if (f.input === "date") line += v ? " " + date(v) : "";
+      else if (f.input === "date") line += v ? " " + date(v) : hintMonth ? " " + hintLabel() + " (날짜 미정)" : "";
       else if (f.input) line += v ? " " + v : "";
       else if (f.note) line += " " + f.note;
       return line;
@@ -137,6 +141,11 @@
   build();
   if (cart) cart.onChange(build);
   window.KU.orderText = () => text;
+  window.KU.setApplyMonth = (key) => {
+    hintMonth = key;
+    fields.forEach((f, i) => { if (f.input === "date") refresh("f" + i); });
+    build();
+  };
 
   $("#orderGuide").textContent = O.guide || "";
   $("#contacts").innerHTML = (b.contacts || []).filter((c) => c.url).map((c) =>
