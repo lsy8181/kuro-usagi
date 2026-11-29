@@ -60,3 +60,8 @@ h1,h2,h3{text-wrap:balance}
   padding:4px 14px 0;
   font:500 var(--fs-xs)/1.5 var(--f-mono);letter-spacing:.12em;color:var(--text-2);
 }
+
+/* 글자를 적는 칸이 아니면 드래그로 선택되지 않는다 */
+body{-webkit-user-select:none;user-select:none}
+input,textarea,[contenteditable="true"],.paper-raw{-webkit-user-select:text;user-select:text}
+img,a{-webkit-user-drag:none}
