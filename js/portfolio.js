@@ -37,6 +37,12 @@
     }));
   });
 
+  /* 샘플 이미지를 쓰는 작업물이 하나라도 있으면 SAMPLE DATA 라벨을 띄운다. 실제 이미지가 다 들어가면 저절로 사라진다 */
+  if (works.some((w) => !(w.images || []).some((im) => im && im.src))) {
+    const k = $("#ch01 .head__kicker");
+    if (k) k.insertAdjacentHTML("beforeend", '<span class="sample-flag">SAMPLE DATA</span>');
+  }
+
   function renderFilters() {
     const all = [{ id: "all", name: "전체" }].concat(cats);
     filters.innerHTML = all.map((c) =>

@@ -19,10 +19,6 @@ KU_DATA.brand = {
      예) crt: "assets/logo/kuro-usagi-crt.webp", basic: "assets/logo/kuro-usagi.svg" */
   logo: { crt: "", basic: "" },
 
-  /* true 이면 가격·슬롯·정책 영역에 "SAMPLE DATA" 라벨이 표시됩니다.
-     실제 내용으로 교체한 뒤 false 로 바꾸세요. */
-  sampleMode: true,
-
   /* 신청서를 보낼 곳. url 이 있는 항목만 ORDER 영역에 표시됩니다.
      예) { label: "X (Twitter) DM", url: "https://x.com/..." } */
   contacts: []

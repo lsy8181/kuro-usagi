@@ -74,14 +74,6 @@
     m.querySelector(".screen").appendChild(tune);
   });
 
-  /* 예시 데이터 표시 */
-  if (b.sampleMode) {
-    ["ch01"].forEach((id) => {
-      const k = $("#" + id + " .head__kicker");
-      if (k) k.insertAdjacentHTML("beforeend", '<span class="sample-flag">SAMPLE DATA</span>');
-    });
-  }
-
   /* 본문 안의 이동 버튼 */
   document.addEventListener("click", (e) => {
     const a = e.target.closest("[data-goto]");
