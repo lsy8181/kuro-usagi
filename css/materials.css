@@ -1,0 +1,156 @@
+/* 재질: 외장 플라스틱, 금속, 화면, 나사, LED, 버튼 */
+
+/* ---------- 기기 외장 ---------- */
+.module{position:relative;isolation:isolate;border-radius:28px;padding:var(--shell) var(--shell) calc(var(--shell) + 4px)}
+.module::before{ /* 무광 플라스틱 그레인 */
+  content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;
+  background-image:var(--grain);opacity:.4;mix-blend-mode:multiply;
+}
+.module>*{position:relative;z-index:1}
+.module--ink{
+  color:var(--text-on-ink);
+  background:linear-gradient(162deg,#36312c 0%,var(--ink) 34%,#1a1815 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.12),
+    inset 0 -4px 0 rgba(0,0,0,.5),
+    inset 0 0 0 1px #0d0c0b,
+    0 3px 0 #0d0c0b,
+    0 30px 44px -26px rgba(21,20,18,.6);
+}
+.module--ink::before{mix-blend-mode:overlay;opacity:.55}
+.module--beige{
+  background:linear-gradient(162deg,#f3ecdf 0%,var(--beige) 38%,#d8cfbe 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.85),
+    inset 0 -4px 0 rgba(98,93,85,.28),
+    inset 0 0 0 1px rgba(98,93,85,.5),
+    0 3px 0 #b3aa99,
+    0 30px 44px -28px rgba(35,32,29,.42);
+}
+
+/* ---------- 상단 라벨 바 (패널 분리선) ---------- */
+.module__bar{
+  display:flex;align-items:center;gap:10px;
+  padding:2px 6px 11px;margin-bottom:12px;
+  font:500 var(--fs-xs)/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;
+  border-bottom:1px solid rgba(35,32,29,.3);
+  box-shadow:0 1px 0 rgba(255,255,255,.6);
+}
+.module--ink .module__bar{border-bottom-color:rgba(0,0,0,.7);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.module__ch{
+  font:700 15px/1 var(--f-cond);letter-spacing:.1em;
+  padding:5px 8px 4px;border-radius:4px;
+  background:var(--deep);color:var(--ivory);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.35);
+}
+.module--ink .module__ch{box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(255,255,255,.1)}
+.module__name{font-weight:600}
+.module__serial{margin-left:auto;color:var(--text-2)}
+.module--ink .module__serial{color:var(--text-on-ink-2)}
+
+.screw{
+  flex:none;position:relative;width:11px;height:11px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#a59f95,var(--metal) 55%,#3b3732);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.3);
+}
+.screw::after{content:"";position:absolute;left:2px;right:2px;top:50%;height:1.5px;margin-top:-.75px;border-radius:1px;background:#262320;transform:rotate(-28deg)}
+.screw:last-child::after{transform:rotate(41deg)}
+
+.led{
+  flex:none;display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:var(--led-off);
+  box-shadow:inset 0 1px 1px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.35);
+  transition:background .4s,box-shadow .4s;
+}
+.led.is-on{background:var(--red-lit);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 0 9px 1px rgba(210,54,95,.75)}
+
+/* ---------- 화면 ---------- */
+.screen{
+  position:relative;
+  border-radius:24px / 28px;                     /* 살짝 볼록한 모서리 */
+  background:var(--ivory);color:var(--ink);
+}
+.module--ink .screen{
+  box-shadow:0 0 0 3px #0c0b0a,0 0 0 4px rgba(255,255,255,.09),0 0 0 9px #1b1916,0 0 0 10px rgba(255,255,255,.05);
+  margin:9px;
+}
+.module--beige .screen{
+  box-shadow:0 0 0 1px rgba(98,93,85,.65),inset 0 3px 8px rgba(35,32,29,.14),0 1.5px 0 rgba(255,255,255,.9);
+}
+.screen--dark{
+  background:
+    radial-gradient(120% 90% at 50% 0%,#24211d 0%,var(--deep) 70%);
+  color:var(--text-on-ink);
+}
+.screen__in{position:relative;z-index:1;padding:var(--pad)}
+
+/* ---------- 물리 버튼 ---------- */
+.key{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:10px 16px;border:0;border-radius:9px;cursor:pointer;text-decoration:none;
+  font:600 12px/1.2 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);
+  background:linear-gradient(180deg,#f9f4ea 0%,#e4dccd 60%,#d6cdbc 100%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -2px 0 rgba(98,93,85,.3),
+    0 0 0 1px rgba(35,32,29,.6),
+    0 4px 0 #171513,
+    0 8px 10px -4px rgba(21,20,18,.5);
+  transition:transform .09s ease-out,box-shadow .09s ease-out,filter .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.key--ko{font-family:var(--f-body);font-size:14px;letter-spacing:0;text-transform:none}
+.key--ink{color:var(--ivory);background:linear-gradient(180deg,#45403a 0%,#2a2622 55%,#1d1a17 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.45),0 0 0 1px #0b0a09,0 4px 0 #0b0a09,0 8px 10px -4px rgba(21,20,18,.5)}
+.key--red{color:var(--ivory);background:linear-gradient(180deg,#a51b46 0%,var(--red) 55%,#6a0a26 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.3),0 0 0 1px #3d0616,0 4px 0 #3d0616,0 8px 10px -4px rgba(21,20,18,.5)}
+.key--wide{width:100%}
+.key:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.key:active,.key.is-down{transform:translateY(3px);filter:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(98,93,85,.3),0 0 0 1px rgba(35,32,29,.6),0 1px 0 #171513,0 2px 3px -1px rgba(21,20,18,.5)}
+/* 눌린 채 고정되는 토글 */
+.key[aria-pressed="true"],.key[aria-selected="true"]{
+  transform:translateY(3px);
+  background:linear-gradient(180deg,#d9d0bf,#e6decf);
+  box-shadow:inset 0 2px 4px rgba(35,32,29,.3),0 0 0 1px rgba(35,32,29,.6),0 1px 0 #171513;
+}
+.key[aria-pressed]::before,.key[aria-selected]::before{
+  content:"";width:7px;height:7px;border-radius:50%;background:var(--gray);
+  box-shadow:inset 0 1px 1px rgba(0,0,0,.4);
+}
+.key[aria-pressed="true"]::before,.key[aria-selected="true"]::before{background:var(--red);box-shadow:0 0 6px rgba(133,13,48,.7)}
+
+/* ---------- 인쇄 스티커 라벨 ---------- */
+.stickers{display:flex;flex-wrap:wrap;gap:8px}
+.sticker{
+  padding:6px 10px 5px;border:1px solid var(--ink);border-radius:3px;
+  font:600 var(--fs-xs)/1 var(--f-mono);letter-spacing:.14em;
+  background:repeating-linear-gradient(0deg,rgba(35,32,29,.035) 0 1px,transparent 1px 3px),#fbf7f0;
+  box-shadow:1px 1.5px 0 rgba(35,32,29,.25);
+}
+.sticker:nth-child(odd){transform:rotate(-1.2deg)}
+.sticker:nth-child(3n){transform:rotate(1deg)}
+.sticker--red{border-color:var(--red);color:var(--red)}
+.sample-flag{
+  display:inline-block;margin-left:auto;align-self:start;white-space:nowrap;
+  padding:5px 8px 4px;border:1px dashed var(--red);border-radius:3px;color:var(--red);
+  font:600 10px/1 var(--f-mono);letter-spacing:.12em;
+}
+.screen--dark .sample-flag{border-color:var(--red-lit);color:#F0A3B8}
+
+/* ---------- 스피커 타공 ---------- */
+.grille,.remote__grille{
+  background-image:radial-gradient(circle,#0a0908 0 1.4px,transparent 1.9px);
+  background-size:7px 7px;
+}
+
+/* 동그란 칩형 버튼 (포트폴리오 카테고리) */
+.key--pill{min-height:40px;padding:8px 18px 8px 14px;border-radius:999px;
+  background:linear-gradient(180deg,#fffdf8,#ece5d8);
+  box-shadow:inset 0 1px 0 #fff,0 0 0 2px #0b0a09,0 3px 0 1px #0b0a09}
+.key--pill:hover{transform:translateY(-1px)}
+.key--pill:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #fff,0 0 0 2px #0b0a09,0 1px 0 1px #0b0a09}
+.key--pill[aria-pressed="true"]{color:var(--ivory);transform:translateY(2px);
+  background:linear-gradient(180deg,#3a3530,var(--ink));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 2px #0b0a09,0 1px 0 1px #0b0a09}
+.key--pill[aria-pressed="true"]::before{background:var(--red-lit);box-shadow:0 0 7px rgba(210,54,95,.8)}

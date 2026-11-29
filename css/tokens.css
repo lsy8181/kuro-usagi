@@ -1,0 +1,68 @@
+/* KURO USAGI — 디자인 토큰
+   레이아웃: 가운데 기기 모듈 열(최대 920px) + 오른쪽 리모컨(148px). 한 가지 세계관만 쓰는 단일 테마. */
+:root{
+  color-scheme: light;
+
+  /* 컬러 */
+  --ink:#23201D;
+  --deep:#151412;
+  --beige:#E9E1D3;
+  --ivory:#F6F0E8;
+  --red:#850D30;
+  --gray:#918A80;
+  --metal:#625D55;
+
+  /* 파생 컬러 */
+  --text:var(--ink);
+  --text-2:#57524A;              /* 아이보리 위 보조 텍스트 (대비 7:1) */
+  --text-on-ink:#EFE8DC;
+  --text-on-ink-2:#B4ACA0;
+  --line:rgba(35,32,29,.18);
+  --line-on-ink:rgba(246,240,232,.16);
+  --red-lit:#D2365F;             /* 어두운 면 위에서 빛나는 레드 LED */
+  --led-ok:#A9C98A;
+  --led-wait:#DDA94B;
+  --led-off:#5A554E;
+
+  /* 서체 */
+  --f-display:"Fraunces","Bodoni Moda",Georgia,"Times New Roman",serif;
+  --f-body:"Pretendard Variable","Pretendard","Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --f-cond:"Barlow Condensed","Arial Narrow","Noto Sans KR",sans-serif;
+
+  /* 글자 크기 */
+  --fs-xs:11px;
+  --fs-sm:13px;
+  --fs-md:15px;
+  --fs-lg:18px;
+  --fs-xl:24px;
+  --fs-title:clamp(40px,7.2vw,72px);
+
+  /* 레이아웃 */
+  --w-content:920px;
+  --w-remote:148px;
+  --gap-remote:32px;
+  --gap-section:44px;
+  --pad:40px;
+  --shell:14px;
+
+  /* 밝은 노이즈 (어두운 화면 위 지직거림) */
+  --static:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* 표면 그레인 (재사용 텍스처) */
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 신청서 · 날짜 선택용 픽셀 폰트 Mona10x12 (Monad ABXY, SIL OFL 1.1)
+   assets/fonts/ 에 woff2 파일을 넣으면 그 파일을 쓰고, 없으면 제작자의 CDN 에서 불러온다. */
+@font-face{font-family:"Mona10x12";font-weight:400;font-style:normal;font-display:swap;
+  src:url("../assets/fonts/Mona10x12.woff2") format("woff2"),
+      url("https://cdn.jsdelivr.net/gh/MonadABXY/mona-font/web/Mona10x12.woff2") format("woff2")}
+@font-face{font-family:"Mona10x12";font-weight:700;font-style:normal;font-display:swap;
+  src:url("../assets/fonts/Mona10x12-Bold.woff2") format("woff2"),
+      url("https://cdn.jsdelivr.net/gh/MonadABXY/mona-font/web/Mona10x12-Bold.woff2") format("woff2")}
+:root{--f-receipt:"Mona10x12","IBM Plex Mono","Pretendard Variable",ui-monospace,monospace}
+
+/* 본문 한글 폰트 Pretendard (SIL OFL 1.1). 파일을 사이트에 함께 넣어 어디서든 같은 모양으로 보인다. */
+@font-face{font-family:"Pretendard Variable";font-weight:45 920;font-style:normal;font-display:swap;
+  src:url("../assets/fonts/PretendardVariable.woff2") format("woff2-variations"),url("../assets/fonts/PretendardVariable.woff2") format("woff2")}

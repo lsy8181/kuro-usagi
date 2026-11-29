@@ -1,0 +1,62 @@
+/* 기본 · 전체 레이아웃 */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{
+  margin:0;
+  overflow-x:clip;
+  background:
+    radial-gradient(1200px 700px at 30% -10%,rgba(246,240,232,.9),transparent 70%),
+    var(--beige);
+  color:var(--text);
+  font:400 var(--fs-md)/1.65 var(--f-body);
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+body::before{ /* 배경 그레인 */
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:var(--grain);opacity:.28;mix-blend-mode:multiply;
+}
+h1,h2,h3,p,ul,ol,dl,dd,figure,pre{margin:0}
+ul,ol{padding:0;list-style:none}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+a{color:inherit}
+h1,h2,h3{text-wrap:balance}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
+.module--ink :focus-visible,.remote :focus-visible,.viewer :focus-visible{outline-color:var(--ivory)}
+.module--ink .screen:not(.screen--dark) :focus-visible{outline-color:var(--red)}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;z-index:50;padding:10px 14px;background:var(--ink);color:var(--ivory);border-radius:8px}
+.skip:focus{top:12px}
+
+.stage{
+  display:grid;
+  grid-template-columns:minmax(0,var(--w-content)) var(--w-remote);
+  gap:var(--gap-remote);
+  justify-content:center;
+  align-items:start;
+  padding:36px 24px 72px;
+}
+.channels{display:grid;gap:var(--gap-section);min-width:0}
+
+/* 섹션 제목 */
+.head{display:grid;gap:10px;margin-bottom:30px}
+.head__kicker,.mono{font:500 var(--fs-xs)/1.4 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text-2)}
+.head__title{font:500 var(--fs-title)/.95 var(--f-display);letter-spacing:-.025em;font-variation-settings:"opsz" 144}
+.head__sub{max-width:46ch;color:var(--text-2)}
+.screen--dark .head__kicker,.screen--dark .head__sub{color:var(--text-on-ink-2)}
+.minor{font:600 var(--fs-xs)/1.4 var(--f-mono);letter-spacing:.14em;color:var(--text-2);margin:26px 0 10px}
+
+.keys-row{display:flex;flex-wrap:wrap;gap:10px 8px;margin-bottom:28px}
+
+/* 정사각형 모듈: 내용이 많으면 세로로 늘어난다 */
+.module--home .screen,.module--square .screen{aspect-ratio:1/1}
+.screen{display:grid}
+.screen__in{min-width:0;container-type:inline-size}
+
+.site-foot{
+  display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;
+  padding:4px 14px 0;
+  font:500 var(--fs-xs)/1.5 var(--f-mono);letter-spacing:.12em;color:var(--text-2);
+}

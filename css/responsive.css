@@ -1,0 +1,220 @@
+/* 반응형 */
+
+/* 리모컨이 뷰포트보다 길 때: 축소 배치 */
+@media (max-height:760px){
+  .remote__keys{gap:6px}
+  .rkey{min-height:32px}
+  .remote__grille{display:none}
+  .remote__topbtn{margin-top:10px}
+}
+
+/* 태블릿 이하: 콘텐츠 너비 우선, 리모컨은 접이식 */
+@media (max-width:1139px){
+  .stage{grid-template-columns:minmax(0,var(--w-content));padding:28px 20px 96px}
+
+  .remote-fab{
+    position:fixed;right:16px;bottom:16px;z-index:40;
+    display:grid;place-items:center;align-content:center;gap:1px;width:60px;height:60px;border:0;border-radius:50%;cursor:pointer;
+    color:var(--red-lit);background:linear-gradient(170deg,#3a3530,var(--ink) 40%,#171512);
+    box-shadow:inset 0 1.5px 0 rgba(255,255,255,.16),0 0 0 1px #0b0a09,0 4px 0 #0b0a09,0 12px 18px -4px rgba(21,20,18,.6);
+    transition:transform .09s,box-shadow .09s;
+  }
+  .remote-fab small{font:600 9px/1 var(--f-mono);letter-spacing:.14em;color:var(--text-on-ink-2)}
+  .remote-fab b{font:700 24px/1 var(--f-cond);text-shadow:0 0 10px rgba(210,54,95,.6)}
+  .remote-fab:active{transform:translateY(3px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.16),0 0 0 1px #0b0a09,0 1px 0 #0b0a09}
+
+  .remote{
+    position:fixed;top:auto;right:16px;bottom:88px;z-index:39;
+    max-height:calc(100vh - 108px);
+    visibility:hidden;opacity:0;transform:translateY(14px) scale(.96);transform-origin:100% 100%;
+    transition:opacity .18s,transform .18s,visibility 0s .18s;
+  }
+  .remote-open .remote{visibility:visible;opacity:1;transform:none;transition:opacity .18s,transform .18s}
+  .remote-scrim{position:fixed;inset:0;z-index:38;background:rgba(21,20,18,.35)}
+  .remote-open .remote-scrim{display:block}
+}
+
+@media (max-width:860px){
+  .reel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .counters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .order{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:1fr;gap:0}
+  .steps::before{left:5px;right:auto;top:0;bottom:0;width:4px;height:auto}
+  .step{display:grid;grid-template-columns:52px 1fr;gap:0 10px;padding:0 0 26px 32px}
+  .step .led{left:0;top:10px}
+  .step__no{grid-row:span 2;font-size:38px}
+  .step__t{margin:4px 0 2px}
+  .manual{grid-template-columns:1fr}
+  .track__body{grid-template-columns:1fr;padding:0 0 20px 66px}
+}
+
+/* 모바일 */
+@media (max-width:640px){
+  :root{--pad:20px;--shell:8px;--gap-section:32px}
+  .stage{padding:20px 16px 96px}
+  .module{border-radius:20px}
+  .module--ink .screen{margin:5px;box-shadow:0 0 0 3px #0c0b0a,0 0 0 4px rgba(255,255,255,.09),0 0 0 6px #1b1916}
+  .screen{border-radius:16px / 19px}
+  .screen--fx{border-radius:22px / 27px}
+  .module__bar{padding:4px 6px 9px;margin-bottom:8px;gap:8px}
+  .module__serial{display:none}
+  .module__bar .led{margin-left:auto}
+  .module--home{margin-top:64px}
+  .antenna{top:-58px}
+  .antenna i{height:72px}
+
+  /* 정사각형 비율 때문에 본문이 잘리지 않도록 세로로 풀어 준다 */
+  .module--square .screen{aspect-ratio:auto}
+  .home{gap:18px}
+  .chin{gap:10px;padding:12px 10px 2px}
+  .chin .dial--b{display:none}
+  .pwr span{display:none}
+
+  .head{margin-bottom:22px}
+  .spec{grid-template-columns:1fr}
+  .spec li:nth-child(even){padding-left:0;border-left:0}
+
+  .reel-grid{gap:14px 10px}
+  .frame__cap{display:grid;gap:0}
+  .keys-row{gap:10px 7px}
+  .key{padding:10px 12px}
+
+  .bays{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .counter b{font-size:38px}
+
+  .track summary{grid-template-columns:28px minmax(0,1fr) 28px;padding:14px 0}
+  .track__price{grid-column:2;grid-row:2}
+  .track__chev{grid-column:3;grid-row:1}
+  .track__name{font-size:var(--fs-md)}
+  .track__body{padding:0 0 18px 0}
+  .deck__more{margin-left:0;width:100%}
+
+  .pack{grid-template-columns:1fr;padding:24px 0}
+  .tape{max-width:230px}
+  .pack__sum .now{font-size:34px}
+
+  .paper{margin:0 4px;padding:30px 14px 26px;font-size:12.5px}
+  .site-foot{flex-direction:column;padding:0 6px}
+}
+@media (max-width:640px){
+  .track__no{font-size:14px;letter-spacing:.02em}
+}
+
+/* ---------- 채널 모드 (js/channels.js 가 html.tv 를 붙인다) ----------
+   기기 한 대가 화면 가운데에 고정되고, 휠을 굴리면 채널이 바뀐다. */
+html.tv,html.tv body{height:100%;overflow:hidden}
+html.tv{--pad:34px}
+html.tv .stage{height:100%;padding:20px 24px;align-items:stretch}
+html.tv .channels{position:relative;display:block;height:100%}
+html.tv .module{display:none;position:absolute;inset:0 0 34px 0;margin:0;flex-direction:column}
+html.tv .module--home{top:72px}
+html.tv .module.is-live,html.tv .module.is-leaving{display:flex}
+html.tv .module__bar,html.tv .chin{flex:none}
+html.tv .screen{flex:1;min-height:0;aspect-ratio:auto;grid-template-rows:minmax(0,1fr);overflow:hidden}
+html.tv .screen__in{
+  height:100%;overflow-y:auto;overscroll-behavior:contain;border-radius:inherit;
+  scrollbar-width:none;   /* 스크롤 바는 숨긴다: 바가 생겼다 사라지며 폭이 변하지 않게. 휠 · 키보드 · 터치 스크롤은 그대로 */
+}
+html.tv .screen__in::-webkit-scrollbar{display:none}
+html.tv .home,html.tv .about{height:auto;min-height:100%}
+html.tv .wordmark{font-size:min(172px,17.5vh)}
+html.tv .remote{position:relative;top:0;align-self:center;max-height:100%}
+html.tv .site-foot{position:absolute;left:0;right:0;bottom:2px}
+.wheel-hint{display:none}
+html.tv .wheel-hint{display:inline}
+
+/* ---------- 채널 모드: 기기를 정사각형으로, 리모컨은 오른쪽 끝으로 ---------- */
+html.tv{--side:min(100vh - 76px, 100vw - 48px - var(--w-remote) - 40px, 1080px)}
+html.tv .stage{grid-template-columns:minmax(0,1fr) var(--w-remote);gap:40px;justify-content:stretch;
+  max-width:calc(var(--side) + 2 * var(--w-remote) + 260px);margin:0 auto}
+html.tv .module{inset:0 0 34px 0;margin:auto;width:var(--side);height:var(--side)}
+/* HOME 도 다른 채널과 같은 크기의 정사각형. 안테나는 위 여백에 들어가도록 짧게 */
+html.tv .stage{padding-top:30px;padding-bottom:10px}
+html.tv .module--home{top:0}
+html.tv .antenna{top:-22px;height:26px}
+html.tv .antenna i{height:27px;width:3px}
+html.tv .antenna i::after{left:-3px;top:-6px;width:9px;height:9px}
+html.tv .antenna::after{left:-20px;bottom:-6px;width:40px;height:12px}
+html.tv .site-foot{width:var(--side);margin:0 auto}
+/* 화면이 클수록 인사말과 캐릭터 기기를 키워 빈 공간을 채운다 */
+html.tv .about__lead{font-size:clamp(40px,min(50vh - 452px,9.4cqw),96px)}
+html.tv .about__intro{grid-template-columns:minmax(0,1fr) clamp(190px,min(100vh - 800px,38cqw),360px)}
+html.tv .about{gap:10px}
+html.tv .about__lead{margin:10px 0 12px}
+html.tv .about__body{font-size:clamp(15px,2.1cqw,20px);gap:8px}
+
+/* ---------- 화면(기기) 폭이 좁을 때: 뷰포트가 아니라 화면 폭 기준 ---------- */
+@container (max-width:760px){
+  .steps{grid-template-columns:1fr;gap:0}
+  .steps::before{left:5px;right:auto;top:0;bottom:0;width:4px;height:auto}
+  .step{display:grid;grid-template-columns:52px 1fr;gap:0 10px;padding:0 0 22px 32px}
+  .step .led{left:0;top:10px}
+  .step__no{grid-row:span 2;font-size:38px}
+  .step__t{margin:4px 0 2px}
+  .order{grid-template-columns:minmax(0,1fr)}
+  .manual{grid-template-columns:1fr}
+  .track__body{grid-template-columns:1fr}
+  .pack{grid-template-columns:180px minmax(0,1fr);gap:20px 24px}
+}
+@container (max-width:560px){
+  .about__intro{grid-template-columns:minmax(0,1fr)}
+  .gadget{justify-self:start;max-width:210px;order:-1;margin:0 0 8px 6px;transform:rotate(2deg)}
+  .about__cols{grid-template-columns:minmax(0,1fr)}
+  .spec{grid-template-columns:1fr}
+  .spec li:nth-child(even){padding-left:0;border-left:0}
+  .counters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pack{grid-template-columns:1fr}
+}
+
+/* HOME 은 아래 조작부가 있어 화면이 낮다: 작은 화면에서는 조작부와 여백을 줄인다 */
+html.tv .chin{padding:10px 14px 0}
+@media (max-height:980px){
+  html.tv .module--home .spec__d{display:none}
+  html.tv .about__status{margin-top:12px}
+  html.tv .about__status+.about__cta{margin-top:10px}
+  html.tv .sticker--ko{font-size:12.5px;padding:6px 9px 5px}
+  html.tv #aboutSkills{gap:5px}
+  html.tv .tools li{padding:3px 0}
+  html.tv .about__cols .minor{margin-bottom:9px;padding-bottom:6px}
+  html.tv .module--home{--pad:28px}
+  html.tv .chin .dial{width:26px;height:26px}
+  html.tv .chin .dial::after{top:3px;height:8px;transform-origin:50% 10px}
+  html.tv .chin .plate{padding:6px 10px 5px}
+}
+
+/* 좁은 화면: 이전 · 다음 버튼을 틀 아래에 둔다 */
+@media (max-width:640px){
+  .viewer[open]{grid-template-columns:1fr 1fr;grid-template-rows:minmax(40px,1fr) auto auto minmax(40px,1fr);gap:12px;row-gap:22px}
+  .viewer__peek{grid-column:1 / -1}
+  .viewer__peek--next{grid-row:4}
+  .viewer__frame{grid-column:1 / -1;grid-row:2}
+  #viewerPrev{grid-column:1;grid-row:3;justify-self:end}
+  #viewerNext{grid-column:2;grid-row:3;justify-self:start}
+  .viewer__stage img{max-height:calc(100vh - 330px)}
+}
+
+/* 좁은 화면: 장바구니 버튼은 아이콘과 개수만 */
+@media (max-width:1139px){
+  .cart__btn{width:auto;padding:9px 10px}
+  .cart__btn span{display:none}
+  .cart__btn{padding:8px 8px 8px 12px;gap:8px}
+  .cart__btn .flip{width:42px;height:42px;margin-left:0}
+  .flip i{font-size:26px}
+}
+@media (max-width:640px){
+  .track__row{grid-template-columns:28px minmax(0,1fr) auto;row-gap:8px}
+  .track__price{grid-column:2;grid-row:2;justify-self:start}
+  .track__add{grid-column:3;grid-row:2}
+  .track__title{font-size:var(--fs-md)}
+  .track__body{padding:0 0 16px 0}
+}
+
+@container (max-width:560px){ .pack__side{max-width:260px} }
+
+/* ---------- 채널 모드: 신청서 용지는 프린터 아래에서 따로 올라간다 ---------- */
+html.tv .printer{position:sticky;top:0;height:calc(var(--side) - 172px)}
+html.tv .printer__feed{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:26px}
+html.tv .printer__feed::-webkit-scrollbar{display:none}
+html.tv .printer::after{content:"";position:absolute;left:0;right:0;bottom:0;height:54px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(246,240,232,0),var(--ivory) 85%)}

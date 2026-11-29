@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KURO USAGI</title>
+<meta name="description" content="버튜버와 스트리머를 위한 방송 디자인 스튜디오 KURO USAGI. 포트폴리오, 작업 슬롯, 상품과 패키지, 신청 방법 안내.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/materials.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/effects.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<a class="skip" href="#ch01" data-goto="ch01">본문으로 건너뛰기</a>
+
+<div class="stage">
+  <main class="channels" id="top">
+
+    <!-- CH.00 HOME -->
+    <section class="module module--ink module--home" id="ch00" data-ch="00" data-name="HOME" data-serial="CRT COLOR MONITOR" aria-labelledby="t00">
+      <div class="antenna" aria-hidden="true"><i></i><i></i></div>
+      <div class="screen screen--fx">
+        <i class="boot" aria-hidden="true"></i>
+        <div class="screen__in about">
+          <div class="about__intro">
+            <div class="about__text">
+              <p class="head__kicker">CH.00 · DESIGNER</p>
+              <h1 class="about__lead" id="t00"></h1>
+              <div class="about__body"></div>
+              <p class="status-chip about__status" id="homeStatus"></p>
+              <div class="about__cta">
+                <a class="key key--ink key--ko" href="#ch01" data-goto="ch01">포트폴리오 보기</a>
+                <a class="key key--red key--ko" href="#ch06" data-goto="ch06">신청 양식 받기</a>
+              </div>
+            </div>
+            <figure class="gadget" id="aboutFig" hidden></figure>
+          </div>
+          <div class="about__cols">
+            <div>
+              <h3 class="minor">SKILLS · 하는 일</h3>
+              <ul class="stickers" id="aboutSkills"></ul>
+            </div>
+            <div>
+              <h3 class="minor">TOOLS · 사용하는 툴</h3>
+              <ul class="tools" id="aboutTools"></ul>
+            </div>
+          </div>
+          <ol class="spec" id="aboutSpec"></ol>
+        </div>
+      </div>
+      <div class="chin" aria-hidden="true">
+        <div class="plate"><b data-bind="name"></b><span data-bind="modelLine"></span></div>
+        <div class="grille"></div>
+        <div class="dial"></div><div class="dial dial--b"></div>
+        <div class="pwr"><i class="led is-on"></i><span>POWER</span></div>
+      </div>
+    </section>
+
+    <!-- CH.01 PORTFOLIO -->
+    <section class="module module--ink" id="ch01" data-ch="01" data-name="PORTFOLIO" data-serial="TAPE ARCHIVE" aria-labelledby="t01">
+      <div class="screen">
+        <div class="screen__in">
+          <div class="head">
+            <p class="head__kicker">CH.01 · ARCHIVE</p>
+            <h2 class="head__title" id="t01">Portfolio</h2>
+            <p class="head__sub">카테고리를 고르고, 작업물을 누르면 크게 볼 수 있습니다.</p>
+          </div>
+          <div class="keys-row" id="pfFilters" role="group" aria-label="포트폴리오 카테고리"></div>
+          <ul class="reel-grid" id="pfGrid"></ul>
+          <p class="more-row" id="pfMoreRow" hidden><button class="key key--ko key--pill" type="button" id="pfMore" aria-expanded="false"></button></p>
+          <p class="empty" id="pfEmpty" hidden>이 카테고리에는 아직 공개된 작업물이 없습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH.02 WORK SLOT -->
+    <section class="module module--ink" id="ch02" data-ch="02" data-name="WORK SLOT" data-serial="STATUS PANEL" aria-labelledby="t02">
+      <div class="screen screen--dark">
+        <div class="screen__in">
+          <div class="head">
+            <p class="head__kicker">CH.02 · STATUS</p>
+            <h2 class="head__title" id="t02">Work Slot</h2>
+            <p class="head__sub">현재 작업 슬롯과 신청 가능 여부입니다.</p>
+          </div>
+          <ul class="legend" id="slotLegend"></ul>
+          <dl class="counters" id="slotCounters"></dl>
+          <ol class="bays" id="slotBays"></ol>
+          <div class="monthbox">
+            <p class="monthbox__hint" id="monthHint"><span aria-hidden="true">▲</span> MONTH SELECT<b>달을 누르면 그 달의 슬롯 현황이 위에 표시됩니다</b></p>
+            <div class="months" id="slotMonths" role="tablist" aria-label="월별 슬롯 현황" aria-describedby="monthHint"></div>
+          </div>
+          <div class="subhead">
+            <p class="head__kicker">HOW IT WORKS</p>
+            <h3 class="subhead__title">Process</h3>
+            <p class="head__sub">신청부터 전달까지 다섯 단계로 진행합니다.</p>
+          </div>
+          <ol class="steps" id="steps"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH.03 DESIGN MENU -->
+    <section class="module module--ink" id="ch03" data-ch="03" data-name="DESIGN MENU" data-serial="TRACK LIST" aria-labelledby="t03">
+      <div class="screen">
+        <!-- 장바구니 -->
+  <div class="cart" id="cart">
+    <button class="cart__btn" type="button" id="cartBtn" aria-expanded="false" aria-controls="cartPanel">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 4h2.6l2.1 10.2h9.9L19.5 7H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.2" cy="18.6" r="1.6" fill="currentColor"/><circle cx="16.4" cy="18.6" r="1.6" fill="currentColor"/></svg>
+      <span>CART<small>장바구니</small></span><b class="flip" id="cartCount"><i>0</i><i>0</i></b>
+    </button>
+    <div class="cart__panel" id="cartPanel" hidden>
+      <p class="cart__title">CART · 담은 상품</p>
+      <ul class="cart__list" id="cartList"></ul>
+      <p class="cart__empty" id="cartEmpty">아직 담은 상품이 없습니다. DESIGN MENU에서 담기를 눌러 주세요.</p>
+      <p class="cart__total" id="cartTotal"></p>
+      <div class="cart__actions">
+        <button class="key key--red key--ko" type="button" id="cartOrder">신청 양식에 넣기</button>
+        <button class="key key--ko" type="button" id="cartClear">비우기</button>
+      </div>
+    </div>
+  </div>
+        <div class="screen__in">
+          <div class="head">
+            <p class="head__kicker">CH.03 · PRODUCTS</p>
+            <h2 class="head__title" id="t03">Design Menu</h2>
+            <p class="head__sub">종류를 고르고, 상품을 누르면 추가 옵션이 펼쳐집니다.</p>
+          </div>
+          <div class="keys-row" id="menuTabs" role="tablist" aria-label="상품 카테고리"></div>
+          <div class="deck" id="menuDeck" role="tabpanel" tabindex="-1"></div>
+        </div>
+        <div class="dock"><p class="dock__link"><span aria-hidden="true">▼</span> 내리면 패키지 할인 상품이 있습니다</p></div>
+      </div>
+    </section>
+
+    <!-- CH.04 PACKAGE -->
+    <section class="module module--ink" id="ch04" data-ch="04" data-name="PACKAGE" data-serial="LIMITED TAPES" aria-labelledby="t04">
+      <div class="screen screen--dark">
+        <div class="screen__in">
+          <div class="head">
+            <p class="head__kicker">CH.04 · SPECIAL PRICE</p>
+            <h2 class="head__title" id="t04">Package</h2>
+            <p class="head__sub">따로 구매할 때와 묶어서 구매할 때의 금액을 비교해 보세요.</p>
+          </div>
+          <div class="packs" id="packs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH.05 NOTICE -->
+    <section class="module module--ink" id="ch05" data-ch="05" data-name="NOTICE" data-serial="USER MANUAL" aria-labelledby="t05">
+      <div class="screen">
+        <div class="screen__in">
+          <div class="head">
+            <p class="head__kicker">CH.05 · READ BEFORE USE</p>
+            <h2 class="head__title" id="t05">Notice</h2>
+            <p class="head__sub">신청 전에 꼭 확인해 주세요.</p>
+          </div>
+          <ol class="manual" id="manual"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH.06 ORDER -->
+    <section class="module module--ink" id="ch06" data-ch="06" data-name="ORDER" data-up-hold="500" data-serial="FORM PRINTER" aria-labelledby="t06">
+      <div class="screen">
+        <div class="screen__in order">
+          <div class="order__side">
+            <div class="head">
+              <p class="head__kicker">CH.06 · REQUEST</p>
+              <h2 class="head__title" id="t06">Order</h2>
+              <p class="head__sub" id="orderGuide"></p>
+            </div>
+            <button class="key key--red key--ko key--wide" id="copyForm" type="button">작성한 신청서 복사</button>
+            <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+            <ul class="contacts" id="contacts"></ul>
+            <h3 class="minor">포트폴리오 공개 옵션</h3>
+            <div class="disclosure" id="disclosure" role="radiogroup" aria-label="포트폴리오 공개 옵션"></div>
+          </div>
+          <div class="printer">
+            <div class="printer__slot" aria-hidden="true"></div>
+            <div class="printer__feed" data-scroll tabindex="-1">
+              <div class="paper paper--form" id="paper" role="group" aria-label="신청 양식"></div>
+              <pre class="paper-raw" id="formText" hidden></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <span data-bind="copyright"></span>
+      <span class="wheel-hint">SCROLL ▲▼ 휠로 채널 변경</span>
+      <span data-bind="motto"></span>
+      <span data-bind="serialLine"></span>
+    </footer>
+  </main>
+
+  <!-- 플로팅 리모컨 -->
+  <aside class="remote" id="remote" aria-label="채널 리모컨">
+    <div class="remote__ir" aria-hidden="true"></div>
+    <div class="remote__top">
+      <div class="remote__brand"><span id="remoteLogo"></span><b data-bind="name"></b></div>
+      <button class="remote__power" type="button" data-goto="ch00" aria-label="전원: 메인 커버로 이동">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="remote__display" aria-live="polite">
+      <span class="remote__ch"><small>CH</small><b id="chNum">00</b></span>
+      <span class="remote__name" id="chName">HOME</span>
+    </div>
+    <nav aria-label="채널 이동"><ol class="remote__keys" id="remoteKeys"></ol></nav>
+    <button class="remote__topbtn" type="button" id="toTop"><span aria-hidden="true">▲</span> TOP</button>
+    <div class="remote__grille" aria-hidden="true"></div>
+    <p class="remote__serial" data-bind="serialShort"></p>
+  </aside>
+</div>
+
+<button class="remote-fab" id="remoteFab" type="button" aria-expanded="false" aria-controls="remote">
+  <small>CH</small><b id="fabNum">00</b><span class="sr-only">채널 메뉴 열기</span>
+</button>
+<div class="remote-scrim" id="remoteScrim" hidden></div>
+
+<!-- 포트폴리오 확대 보기 -->
+<dialog class="viewer" id="viewer" aria-label="작업물 확대 보기">
+  <button class="viewer__peek viewer__peek--prev" type="button" id="peekPrev"></button>
+  <button class="viewer__nav" type="button" id="viewerPrev" aria-label="이전 이미지">◀</button>
+  <div class="viewer__frame" id="viewerFrame">
+    <header class="viewer__bar">
+      <span class="viewer__title" id="viewerTitle"></span>
+      <span class="viewer__count" id="viewerCount"></span>
+      <button class="viewer__close" type="button" id="viewerClose" aria-label="닫기">✕</button>
+    </header>
+    <div class="viewer__stage">
+      <img id="viewerImg" alt="">
+    </div>
+  </div>
+  <button class="viewer__nav" type="button" id="viewerNext" aria-label="다음 이미지">▶</button>
+  <button class="viewer__peek viewer__peek--next" type="button" id="peekNext"></button>
+  <span class="viewer__hint" id="viewerHint" aria-hidden="true"><i class="led is-on"></i><span id="hintTag">CLOSE</span><b id="hintText">누르면 닫힙니다</b></span>
+</dialog>
+
+<script src="data/site.js"></script>
+<script src="data/products.js"></script>
+<script src="data/packages.js"></script>
+<script src="data/portfolio.js"></script>
+<script src="data/workslots.js"></script>
+<script src="js/main.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/channels.js"></script>
+<script src="js/portfolio.js"></script>
+<script src="js/workslot.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/order.js"></script>
+</body>
+</html>

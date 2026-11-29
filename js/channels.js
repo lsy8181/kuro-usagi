@@ -1,0 +1,146 @@
+/* 채널 모드 (데스크톱): 가운데 기기는 그대로 두고, 마우스 휠로 채널(섹션)을 넘긴다.
+   - 내용이 화면보다 길면 먼저 화면 안에서 스크롤되고, 끝에 닿은 뒤 한 번 더 굴리면 채널이 바뀐다.
+   - 좁은 화면 · 터치 기기에서는 일반 세로 스크롤 페이지로 동작한다. */
+(function () {
+  "use strict";
+  const { $, $$, reduced } = window.KU;
+  const root = document.documentElement;
+  const modules = $$(".module");
+  const mq = window.matchMedia("(min-width:1140px) and (min-height:620px) and (hover:hover) and (pointer:fine)");
+  const scroller = (m) => m.querySelector(".screen__in");
+  const tv = { on: false };
+  let idx = 0, lockUntil = 0, acc = 0, lastWheel = 0, holdStart = 0, timers = [];
+
+  function show(target, dir) {
+    let i = typeof target === "string" ? modules.findIndex((m) => m.id === target) : target;
+    i = Math.max(0, Math.min(modules.length - 1, i));
+    if (i < 0) return;
+    if (i === idx && typeof target !== "string") return;   // 첫 · 마지막 채널에서 더 굴린 경우
+    if (i === idx) { scroller(modules[idx]).scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); return; }
+    const from = modules[idx], to = modules[i];
+    root.style.setProperty("--dir", dir || (i > idx ? 1 : -1));
+    timers.forEach(clearTimeout); timers = [];
+    modules.forEach((m) => m.classList.remove("is-leaving", "is-entering", "is-tuning"));
+    from.classList.remove("is-live");
+    to.classList.add("is-live");
+    scroller(to).scrollTop = 0;
+    if (!reduced) {
+      from.classList.add("is-leaving");
+      to.classList.add("is-entering", "is-tuning");
+      timers.push(setTimeout(() => from.classList.remove("is-leaving"), 340));
+      timers.push(setTimeout(() => to.classList.remove("is-entering", "is-tuning"), 720));
+    }
+    idx = i; acc = 0; holdStart = 0;
+    lockUntil = performance.now() + (reduced ? 250 : 700);
+    if (window.KU.setActiveChannel) window.KU.setActiveChannel(to);
+    const num = $("#chNum");
+    num.textContent = "--";
+    timers.push(setTimeout(() => { num.textContent = modules[idx].dataset.ch; }, 170));
+  }
+
+  /* 커서가 스크롤 영역 밖에 있을 때 대신 굴려 주는 부드러운 스크롤 (휠 이벤트마다 목표 지점만 옮긴다) */
+  const glide = new Map();
+  function smoothBy(el, dy) {
+    let g = glide.get(el);
+    const max = el.scrollHeight - el.clientHeight;
+    if (!g) { g = { to: el.scrollTop, raf: 0 }; glide.set(el, g); }
+    if (!g.raf) g.to = el.scrollTop;
+    g.to = Math.max(0, Math.min(max, g.to + dy));
+    if (reduced) { el.scrollTop = g.to; return; }
+    if (g.raf) return;
+    const step = () => {
+      const d = g.to - el.scrollTop;
+      if (Math.abs(d) <= 1) { el.scrollTop = g.to; g.raf = 0; return; }
+      el.scrollTop += Math.abs(d * 0.22) < 1 ? Math.sign(d) : d * 0.22;   // 끝에서 멈춰 서지 않게 최소 1px
+      g.raf = requestAnimationFrame(step);
+    };
+    g.raf = requestAnimationFrame(step);
+  }
+
+  /* 휠 규칙 (시간을 재며 기다리게 하지 않는다)
+     1) 화면 안에 더 내릴 내용이 있으면 그 내용이 먼저 움직인다.
+     2) 끝에 닿아 멈춘 상태에서 휠을 한 번 더 굴리면 바로 다음 채널로 넘어간다.
+     3) 멈추지 않고 계속 굴리는 중이면, 끝을 지나 6칸쯤 더 굴렸을 때 넘어간다. */
+  const NEW_GESTURE = 180, PUSH = 600;
+  function onWheel(e) {
+    if (!tv.on || e.ctrlKey || document.querySelector("dialog[open]")) return;
+    if (e.target.closest && e.target.closest("[data-wheel-own]")) return;   // 다이얼처럼 휠을 직접 쓰는 부품
+    const dy = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? window.innerHeight : 1);
+    if (!dy) return;
+    const now = performance.now(), gap = now - lastWheel;
+    lastWheel = now;
+    if (now < lockUntil) { e.preventDefault(); return; }      // 채널이 바뀌는 동안
+
+    const inner = modules[idx].querySelector("[data-scroll]");   // 신청서 용지: 화면 어디서 굴려도 용지가 먼저 움직인다
+    if (inner) {
+      const m2 = inner.scrollHeight - inner.clientHeight;
+      const at = glide.get(inner) && glide.get(inner).raf ? glide.get(inner).to : inner.scrollTop;
+      if (dy > 0 ? at < m2 - 2 : at > 2) {
+        acc = 0; holdStart = 0;
+        if (!inner.contains(e.target)) { e.preventDefault(); smoothBy(inner, dy); }
+        return;
+      }
+    }
+    const sc = scroller(modules[idx]);
+    const max = sc.scrollHeight - sc.clientHeight;
+    if (dy > 0 ? sc.scrollTop < max - 2 : sc.scrollTop > 2) {
+      acc = 0;
+      if (!sc.contains(e.target)) { e.preventDefault(); smoothBy(sc, dy); }
+      return;
+    }
+    const dir = dy > 0 ? 1 : -1;
+    if (idx + dir < 0 || idx + dir >= modules.length) return;  // 첫 · 마지막 채널의 끝: 휠을 바깥 페이지(iframe 을 넣은 페이지)로 넘겨 준다
+    e.preventDefault();                                        // 끝에 닿아 있다
+    const hold = dy < 0 ? Number(modules[idx].dataset.upHold || 0) : 0;
+    if (hold) {                                                // 이 채널은 위로 한동안 계속 굴려야 이전 채널로 간다
+      if (!holdStart || gap > 600) holdStart = now;
+      if (now - holdStart >= hold) { holdStart = 0; show(idx - 1); }
+      return;
+    }
+    holdStart = 0;
+    if (gap >= NEW_GESTURE) { show(idx + (dy > 0 ? 1 : -1)); return; }
+    if ((acc > 0) !== (dy > 0)) acc = 0;
+    acc += dy;
+    if (Math.abs(acc) >= PUSH) show(idx + (acc > 0 ? 1 : -1));
+  }
+
+  function onKey(e) {
+    if (!tv.on || e.altKey || e.ctrlKey || e.metaKey || document.querySelector("dialog[open]")) return;
+    if (e.target.closest && e.target.closest("input,textarea,select,[role=tablist],[data-dial]")) return;
+    const sc = scroller(modules[idx]), max = sc.scrollHeight - sc.clientHeight;
+    const down = e.key === "PageDown" || e.key === "ArrowDown", up = e.key === "PageUp" || e.key === "ArrowUp";
+    if (e.key === "Home") { e.preventDefault(); show(0); return; }
+    if (e.key === "End") { e.preventDefault(); show(modules.length - 1); return; }
+    if (!down && !up) return;
+    e.preventDefault();
+    if (performance.now() < lockUntil) return;
+    const amount = e.key.startsWith("Page") ? sc.clientHeight * 0.85 : 90;
+    if (down && sc.scrollTop < max - 1) sc.scrollBy({ top: amount, behavior: reduced ? "auto" : "smooth" });
+    else if (up && sc.scrollTop > 1) sc.scrollBy({ top: -amount, behavior: reduced ? "auto" : "smooth" });
+    else show(idx + (down ? 1 : -1));
+  }
+
+  function enable() {
+    const mid = window.innerHeight / 2;        // 지금 보고 있던 섹션에서 시작
+    const at = modules.findIndex((m) => { const r = m.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; });
+    idx = at < 0 ? 0 : at;
+    root.classList.add("tv");
+    modules.forEach((m, i) => m.classList.toggle("is-live", i === idx));
+    window.scrollTo(0, 0);
+    tv.on = true;
+    if (window.KU.setActiveChannel) window.KU.setActiveChannel(modules[idx]);
+  }
+  function disable() {
+    tv.on = false;
+    root.classList.remove("tv");
+    modules.forEach((m) => m.classList.remove("is-live", "is-leaving", "is-entering"));
+    modules[idx].scrollIntoView();
+  }
+
+  tv.show = show;
+  window.KU.tv = tv;
+  window.addEventListener("wheel", onWheel, { passive: false });
+  document.addEventListener("keydown", onKey);
+  mq.addEventListener("change", () => (mq.matches ? enable() : disable()));
+  if (mq.matches) enable();
+})();
