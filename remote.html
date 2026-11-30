@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KURO USAGI 리모컨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/materials.css">
+<link rel="stylesheet" href="css/components.css">
+<style>
+/* 리모컨만 따로 띄우는 페이지. index.html 과 같은 화면에 함께 떠 있으면 서로 연결된다. */
+*,*::before,*::after{box-sizing:border-box}
+p,ol,ul{margin:0;padding:0;list-style:none}
+html,body{margin:0;background:transparent;-webkit-user-select:none;user-select:none}
+body{display:grid;justify-items:center;padding:6px 8px 12px;font-family:var(--f-body)}
+.remote{position:static;max-height:none;overflow:visible}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ivory);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+<aside class="remote" aria-label="채널 리모컨">
+  <div class="remote__ir" aria-hidden="true"></div>
+  <div class="remote__top">
+    <div class="remote__brand"><b>KURO USAGI</b></div>
+    <button class="remote__power" type="button" data-id="ch00" aria-label="전원: 메인 커버로 이동">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="remote__display" aria-live="polite">
+    <span class="remote__ch"><small>CH</small><b id="chNum">00</b></span>
+    <span class="remote__name" id="chName">HOME</span>
+  </div>
+  <nav aria-label="채널 이동"><ol class="remote__keys" id="keys"></ol></nav>
+  <button class="remote__topbtn" type="button" id="toTop"><span aria-hidden="true">▲</span> TOP</button>
+  <div class="remote__grille" aria-hidden="true"></div>
+  <p class="remote__serial">S/N KU-2026-0001</p>
+</aside>
+<script>
+(function () {
+  "use strict";
+  var keys = document.getElementById("keys"), num = document.getElementById("chNum"), name = document.getElementById("chName");
+  /* 본 화면이 아직 답하지 않았을 때 쓰는 기본 목록 */
+  var list = [["ch00","00","HOME"],["ch01","01","PORTFOLIO"],["ch02","02","WORK SLOT"],["ch03","03","DESIGN MENU"],["ch04","04","PACKAGE"],["ch05","05","NOTICE"],["ch06","06","ORDER"]]
+    .map(function (x) { return { id: x[0], ch: x[1], name: x[2] }; });
+  var active = "ch00", bc = null;
+  try { bc = new BroadcastChannel("ku-remote"); } catch (e) { bc = null; }
+  function esc(v) { return String(v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function render() {
+    keys.innerHTML = list.filter(function (m) { return m.ch !== "00"; }).map(function (m) {
+      return '<li><button class="rkey" type="button" data-id="' + esc(m.id) + '"' + (m.id === active ? ' aria-current="true"' : "") + "><b>" + esc(m.ch) + "</b><span>" + esc(m.name) + "</span></button></li>";
+    }).join("");
+    var cur = list.filter(function (m) { return m.id === active; })[0];
+    if (cur) { num.textContent = cur.ch; name.textContent = cur.name; }
+  }
+  function send(msg) { if (bc) try { bc.postMessage(msg); } catch (e) { /* 무시 */ } }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-id]");
+    if (b) { num.textContent = "--"; send({ type: "goto", id: b.dataset.id }); return; }
+    if (e.target.closest("#toTop")) send({ type: "top" });
+  });
+  if (bc) bc.onmessage = function (e) {
+    var d = e.data || {};
+    if (d.type === "channels") { list = d.list; active = d.active; render(); }
+    if (d.type === "active") { active = d.id; render(); }
+  };
+  render();
+  send({ type: "hello" });
+  setTimeout(function () { send({ type: "hello" }); }, 1500);
+})();
+</script>
+</body>
+</html>
