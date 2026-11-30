@@ -8,6 +8,12 @@
   const fab = $("#remoteFab"), scrim = $("#remoteScrim"), remote = $("#remote");
   let current = null;
 
+  /* 따로 띄운 리모컨(remote.html)과 주고받기: 같은 사이트의 두 iframe 은 BroadcastChannel 로 직접 통한다 */
+  let bc = null;
+  try { bc = new BroadcastChannel("ku-remote"); } catch (err) { bc = null; }
+  function say(msg) { if (bc) try { bc.postMessage(msg); } catch (err) { /* 무시 */ } }
+  const listOf = () => modules.map((m) => ({ id: m.id, ch: m.dataset.ch, name: m.dataset.name }));
+
   /* 채널 버튼 (CH.00 은 전원 버튼이 담당) */
   keys.innerHTML = modules.filter((m) => m.dataset.ch !== "00").map((m) =>
     '<li><button class="rkey" type="button" data-ch-key="' + esc(m.id) + '"><b>' + esc(m.dataset.ch) +
@@ -20,6 +26,7 @@
     fabNum.textContent = m.dataset.ch;
     chName.textContent = m.dataset.name;
     if (window.KU.cart) window.KU.cart.dock(m);
+    say({ type: "active", id: m.id, ch: m.dataset.ch, name: m.dataset.name });
     $$(".rkey", keys).forEach((k) => {
       if (k.dataset.chKey === m.id) k.setAttribute("aria-current", "true");
       else k.removeAttribute("aria-current");
@@ -72,4 +79,11 @@
     if (e.key === "Escape" && document.body.classList.contains("remote-open")) { closeRemote(); fab.focus(); }
   });
   window.matchMedia("(min-width:1140px)").addEventListener("change", closeRemote);
+  if (bc) bc.onmessage = (e) => {
+    const d = e.data || {};
+    if (d.type === "hello") say({ type: "channels", list: listOf(), active: current ? current.id : "ch00" });
+    if (d.type === "goto" && document.getElementById(d.id)) tune(d.id);
+    if (d.type === "top") { goTo("ch00", { quiet: true }); }
+  };
+  say({ type: "channels", list: listOf(), active: current ? current.id : "ch00" });
 })();
