@@ -218,3 +218,11 @@ html.tv .printer__feed{height:100%;overflow-y:auto;overscroll-behavior:contain;s
 html.tv .printer__feed::-webkit-scrollbar{display:none}
 html.tv .printer::after{content:"";position:absolute;left:0;right:0;bottom:0;height:54px;pointer-events:none;
   background:linear-gradient(180deg,rgba(246,240,232,0),var(--ivory) 85%)}
+
+/* ---------- 다른 페이지 안에 들어갔을 때 (iframe) ---------- */
+html.embedded,html.embedded body{background:transparent}
+html.embedded body::before{display:none}
+/* 리모컨을 따로 띄울 때: 안쪽 리모컨을 숨기고 기기를 가운데에 */
+html.no-remote .remote,html.no-remote .remote-fab,html.no-remote .remote-scrim{display:none !important}
+html.tv.no-remote{--side:min(100vh - 76px, 100vw - 48px, 1080px)}
+html.tv.no-remote .stage{grid-template-columns:minmax(0,1fr)}
