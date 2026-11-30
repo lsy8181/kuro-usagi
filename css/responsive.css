@@ -226,3 +226,22 @@ html.embedded body::before{display:none}
 html.no-remote .remote,html.no-remote .remote-fab,html.no-remote .remote-scrim{display:none !important}
 html.tv.no-remote{--side:min(100vh - 76px, 100vw - 48px, 1080px)}
 html.tv.no-remote .stage{grid-template-columns:minmax(0,1fr)}
+
+/* ---------- iframe 안 + 채널 모드: 정사각형 대신 iframe 크기를 꽉 채운다 ----------
+   (아트머그 상세 영역 1180 × 900 처럼 가로로 넓은 칸에 넣었을 때 좌우가 비지 않게) */
+html.tv.embedded .stage{max-width:none;padding:30px 6px 4px;gap:24px}
+html.tv.embedded .module,html.tv.embedded .module--home{width:auto;height:auto;inset:0 0 30px 0;margin:0}
+html.tv.embedded .site-foot{width:auto;margin:0;padding:0 14px}
+/* 넓어진 화면에 맞춰 HOME 인사말을 키운다 */
+html.tv.embedded .about__lead{font-size:clamp(40px,min(5.6cqw,50vh - 404px),72px);margin:4px 0 6px}
+html.tv.embedded .about{gap:8px}
+html.tv.embedded .about__body{gap:4px;line-height:1.55}
+html.tv.embedded .about__status{margin-top:10px}
+html.tv.embedded .about__status+.about__cta{margin-top:8px}
+html.tv.embedded .module--home .tools li{padding:2px 0}
+html.tv.embedded .module--home .about__cols .minor{margin-bottom:8px;padding-bottom:5px}
+html.tv.embedded .about__intro{grid-template-columns:minmax(0,1fr) clamp(170px,min(20cqw,100vh - 690px),300px)}
+
+/* 첫 · 마지막 채널의 끝에서는 휠이 바깥 페이지(아트머그)로 이어지게 한다.
+   중간 채널에서는 js/channels.js 가 휠을 직접 잡으므로 바깥으로 새지 않는다. */
+html.tv .screen__in,html.tv .printer__feed{overscroll-behavior:auto}
