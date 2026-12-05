@@ -4,7 +4,7 @@
   /* 다른 페이지 안에 iframe 으로 들어갔을 때: 배경을 비워 바깥 페이지 색이 그대로 보이게 한다.
      주소 뒤에 ?remote=off 를 붙이면 안쪽 리모컨을 숨긴다 (리모컨을 remote.html 로 따로 띄울 때). */
   try { if (window.self !== window.top) document.documentElement.classList.add("embedded"); } catch (err) { document.documentElement.classList.add("embedded"); }
-  if (/[?&]remote=off\b/.test(location.search)) document.documentElement.classList.add("no-remote");
+  if (/[?&]remote=off\b/.test(location.search)) document.documentElement.classList.add("no-remote", "remote-ext");   // remote-ext: 바깥에 따로 띄운 리모컨을 쓰겠다는 표시
   const D = window.KU_DATA || {};
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));

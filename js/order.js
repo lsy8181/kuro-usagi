@@ -170,7 +170,9 @@
     clearTimeout(timer);
     if (ok) {
       btn.textContent = "복사 완료 ✓";
-      status.textContent = "신청서를 복사했습니다. 아트머그 문의에 붙여 넣어 주세요.";
+      const framed = window.parent !== window;
+      status.textContent = framed ? "신청서를 복사했습니다. 문의 창이 열리면 붙여 넣어 주세요." : "신청서를 복사했습니다. 아트머그 문의에 붙여 넣어 주세요.";
+      if (framed) try { window.parent.postMessage({ type: "ku-open-qna" }, "*"); } catch (e) { /* 바깥 페이지가 받지 않아도 된다 */ }
     } else {
       const raw = $("#formText");
       raw.hidden = false;

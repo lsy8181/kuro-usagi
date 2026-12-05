@@ -79,11 +79,20 @@
     if (e.key === "Escape" && document.body.classList.contains("remote-open")) { closeRemote(); fab.focus(); }
   });
   window.matchMedia("(min-width:1140px)").addEventListener("change", closeRemote);
+  /* 바깥 리모컨(remote.html)이 실제로 보이는지 1초마다 확인한다.
+     아트머그는 창 폭이 1500px 보다 좁으면 커스텀 메뉴를 숨기므로, 그때는 안쪽 리모컨을 다시 꺼낸다. */
+  const html = document.documentElement;
+  let lastRemote = Date.now();
+  if (html.classList.contains("remote-ext")) setInterval(() => {
+    if (document.hidden) { lastRemote = Date.now(); return; }
+    html.classList.toggle("no-remote", Date.now() - lastRemote < 2800);
+  }, 1000);
   if (bc) bc.onmessage = (e) => {
     const d = e.data || {};
     if (d.type === "hello") say({ type: "channels", list: listOf(), active: current ? current.id : "ch00" });
     if (d.type === "goto" && document.getElementById(d.id)) tune(d.id);
     if (d.type === "top") { goTo("ch00", { quiet: true }); }
+    if (d.type === "remote-state" && d.on) lastRemote = Date.now();
   };
   say({ type: "channels", list: listOf(), active: current ? current.id : "ch00" });
 })();

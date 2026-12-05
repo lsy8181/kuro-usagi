@@ -6,7 +6,9 @@
   const { $, $$, reduced } = window.KU;
   const root = document.documentElement;
   const modules = $$(".module");
-  const mq = window.matchMedia("(min-width:1140px) and (min-height:620px) and (hover:hover) and (pointer:fine)");
+  /* 리모컨을 따로 띄운 경우(?remote=off)에는 리모컨 자리가 필요 없으므로 더 좁고 낮은 칸에서도 채널 모드를 쓴다 */
+  const slim = root.classList.contains("remote-ext");
+  const mq = window.matchMedia("(min-width:" + (slim ? 760 : 1140) + "px) and (min-height:" + (slim ? 520 : 620) + "px) and (hover:hover) and (pointer:fine)");
   const scroller = (m) => m.querySelector(".screen__in");
   const tv = { on: false };
   let idx = 0, lockUntil = 0, acc = 0, lastWheel = 0, holdStart = 0, timers = [];
@@ -62,8 +64,21 @@
      2) 끝에 닿아 멈춘 상태에서 휠을 한 번 더 굴리면 바로 다음 채널로 넘어간다.
      3) 멈추지 않고 계속 굴리는 중이면, 끝을 지나 6칸쯤 더 굴렸을 때 넘어간다. */
   const NEW_GESTURE = 180, PUSH = 600;
+  /* 다른 페이지 안(iframe)에 있을 때: 기기가 화면에 거의 다 보일 때만 휠을 잡는다.
+     일부만 보이는 동안에는 휠을 건드리지 않아서, 커서가 기기 위에 있어도 바깥 페이지가 평소처럼 스크롤된다. */
+  const embedded = root.classList.contains("embedded");
+  let inView = true;
+  if (embedded && "IntersectionObserver" in window) {
+    const steps = []; for (let i = 0; i <= 20; i++) steps.push(i / 20);
+    new IntersectionObserver((en) => {
+      inView = en[en.length - 1].intersectionRatio >= 0.92;
+      root.classList.toggle("ku-pass", !inView);
+    }, { threshold: steps }).observe(root);
+  }
+
   function onWheel(e) {
     if (!tv.on || e.ctrlKey || document.querySelector("dialog[open]")) return;
+    if (!inView) return;
     if (e.target.closest && e.target.closest("[data-wheel-own]")) return;   // 다이얼처럼 휠을 직접 쓰는 부품
     const dy = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? window.innerHeight : 1);
     if (!dy) return;
