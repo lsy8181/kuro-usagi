@@ -125,6 +125,17 @@
       viewer.classList.remove("is-sliding"); void viewer.offsetWidth; viewer.classList.add("is-sliding");
     }
   }
+  /* 크게 보기 창 열기. iframe 이 길게 늘어난 상태(휴대폰에서 다른 페이지 안)라면 지금 보이는 구간에 맞춰 띄운다. */
+  function openViewer() {
+    const open = () => { if (typeof viewer.showModal === "function") viewer.showModal(); else viewer.setAttribute("open", ""); };
+    const tv = window.KU.tv;
+    if (!document.documentElement.classList.contains("ku-fit") || !tv || !tv.visible) { viewer.classList.remove("is-placed"); open(); return; }
+    tv.visible((v) => {
+      viewer.classList.toggle("is-placed", !!v);
+      if (v) { viewer.style.setProperty("--vt", v.top + "px"); viewer.style.setProperty("--kvh", v.height + "px"); }
+      open();
+    });
+  }
   grid.addEventListener("click", (e) => {
     const f = e.target.closest("[data-work]");
     if (!f) return;
@@ -132,13 +143,13 @@
     wi = list.findIndex((w) => w.id === f.dataset.work); idx = 0; opener = f;
     if (wi < 0) return;
     show();
-    if (typeof viewer.showModal === "function") viewer.showModal(); else viewer.setAttribute("open", "");
+    openViewer();
   });
   window.KU.openWork = (id) => {             // 다른 화면(패키지 슬라이드)에서 작업물 열기
     list = works.filter((w) => !w._locked); wi = list.findIndex((w) => w.id === id); idx = 0; opener = document.activeElement;
     if (wi < 0) return;
     show();
-    if (typeof viewer.showModal === "function") viewer.showModal(); else viewer.setAttribute("open", "");
+    openViewer();
   };
   prev.addEventListener("click", () => step(-1));
   next.addEventListener("click", () => step(1));
