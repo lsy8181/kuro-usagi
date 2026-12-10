@@ -9,7 +9,7 @@
 
   const filters = $("#pfFilters"), grid = $("#pfGrid"), empty = $("#pfEmpty");
   const moreRow = $("#pfMoreRow"), more = $("#pfMore");
-  const LIMIT = P.initialCount > 0 ? P.initialCount : 9;
+  const LIMIT = Math.min(P.initialCount > 0 ? P.initialCount : 9, window.matchMedia("(max-width:640px)").matches ? (document.documentElement.classList.contains("embedded") ? 2 : 4) : Infinity);   // 휴대폰: 처음에 4개, 다른 페이지 안에서는 2개
   let active = "all", expanded = false;
 
   /* 이미지가 없을 때 쓰는 샘플 그림 (SVG) */

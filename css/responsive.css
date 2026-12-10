@@ -310,3 +310,68 @@ html.ku-fit{scroll-behavior:auto}
   /* HOME · PACKAGE: 기기 그림은 숨김 */
   .module--home #aboutFig,#ch04 .pack__side{display:none !important}
 }
+
+/* ---------- 휴대폰(다른 페이지 안): 채널을 하나씩 ---------- */
+.fitnav,.fitpager{display:none}
+html.ku-fit .module:not(.is-page){display:none}
+html.ku-fit .module--home{margin-top:0}
+html.ku-fit .antenna{display:none}
+html.ku-fit .stage{padding:8px 4px 6px}
+html.ku-fit .channels{gap:14px}
+html.ku-fit .fitnav{display:flex;gap:6px;overflow-x:auto;padding:4px 4px 8px;scrollbar-width:none;scroll-behavior:smooth}
+html.ku-fit .fitnav::-webkit-scrollbar{display:none}
+.fitnav__b{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px 8px 9px;border:0;border-radius:999px;cursor:pointer;
+  font:600 11px/1 var(--f-mono);letter-spacing:.1em;color:var(--ink);background:linear-gradient(180deg,#fffdf8,#ece5d8);
+  box-shadow:inset 0 1px 0 #fff,0 0 0 1.5px #0b0a09,0 2px 0 1px #0b0a09}
+.fitnav__b i{font:700 12px/1 var(--f-cond);font-style:normal;letter-spacing:.04em;color:var(--red)}
+.fitnav__b[aria-current="true"]{color:var(--ivory);background:linear-gradient(170deg,#3a3530,var(--ink) 45%,#171512);transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1.5px #0b0a09}
+.fitnav__b[aria-current="true"] i{color:var(--red-lit)}
+html.ku-fit .fitpager{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 4px}
+.fitpager__b{display:grid;gap:5px;padding:12px 14px;border:0;border-radius:14px;cursor:pointer;text-align:left;color:var(--ink);
+  background:linear-gradient(180deg,#fffdf8,#ece5d8);box-shadow:inset 0 1px 0 #fff,0 0 0 2px #0b0a09,0 3px 0 1px #0b0a09}
+.fitpager__b small{font:600 10px/1 var(--f-mono);letter-spacing:.12em;color:var(--text-2)}
+.fitpager__b b{font:700 14px/1.1 var(--f-cond);letter-spacing:.08em}
+.fitpager__b--next{text-align:right;color:#fff;background:linear-gradient(180deg,#a3133d,var(--red) 55%,#6b0a26)}
+.fitpager__b--next small{color:rgba(255,255,255,.75)}
+.fitpager__b:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 2px #0b0a09}
+
+/* ---------- 휴대폰(다른 페이지 안): 모든 칸을 DESIGN MENU 와 비슷한 크기로 ----------
+   긴 채널은 두 칸(data-part a / b)으로 나누고, 목록은 접어 둔다. */
+html.ku-fit .module.is-page .screen{min-height:900px}
+html.ku-fit .chin{display:none}
+/* HOME → HOME(소개 · 툴) / ABOUT(하는 일 · 강점) */
+html.ku-fit #ch00[data-part="a"] .about__cols>div:first-child,html.ku-fit #ch00[data-part="a"] .spec{display:none}
+html.ku-fit #ch00[data-part="b"] .about__intro,html.ku-fit #ch00[data-part="b"] .about__cols>div:last-child{display:none}
+/* WORK SLOT → WORK SLOT / PROCESS */
+html.ku-fit #ch02[data-part="a"] .subhead,html.ku-fit #ch02[data-part="a"] .steps{display:none}
+html.ku-fit #ch02[data-part="b"] .head,html.ku-fit #ch02[data-part="b"] .monthbox,html.ku-fit #ch02[data-part="b"] .slotpanel{display:none}
+html.ku-fit #ch02[data-part="b"] .subhead{margin-top:0;padding-top:0;border-top:0}
+/* ORDER → ORDER(공개 옵션) / FORM(신청서 + 복사 버튼) */
+html.ku-fit #ch06[data-part="a"] .printer,html.ku-fit #ch06[data-part="a"] #copyForm,html.ku-fit #ch06[data-part="a"] #copyStatus{display:none}
+html.ku-fit #ch06[data-part="b"] .order{display:flex;flex-direction:column;gap:14px}
+html.ku-fit #ch06[data-part="b"] .order__side{order:2}
+html.ku-fit #ch06[data-part="b"] .order__side>:not(#copyForm):not(#copyStatus){display:none}
+html.ku-fit #ch06[data-part="b"] .paper{padding:18px 14px 16px}
+/* NOTICE: 제목만 보이고, 누르면 펼쳐진다 */
+html.ku-fit .manual>li{position:relative;padding:15px 30px 15px 0;cursor:pointer}
+html.ku-fit .manual>li>ul{display:none}
+html.ku-fit .manual>li.is-open>ul{display:grid;margin-top:6px}
+html.ku-fit .manual>li::after{content:"+";position:absolute;right:4px;top:13px;font:600 20px/1 var(--f-cond);color:var(--red)}
+html.ku-fit .manual>li.is-open::after{content:"–"}
+/* PACKAGE: 구성 목록은 접어 두고, 이름을 누르면 펼쳐진다 */
+html.ku-fit .pack{padding:18px 0}
+html.ku-fit .pack__items{display:none}
+html.ku-fit .pack__name,html.ku-fit .pack__desc{cursor:pointer}
+html.ku-fit .pack__desc::after{content:"  ·  구성 보기 ▾";color:var(--red-lit);font-weight:600;white-space:nowrap}
+html.ku-fit #packs[data-open~="1"] .pack:nth-child(1) .pack__items,html.ku-fit #packs[data-open~="2"] .pack:nth-child(2) .pack__items,
+html.ku-fit #packs[data-open~="3"] .pack:nth-child(3) .pack__items,html.ku-fit #packs[data-open~="4"] .pack:nth-child(4) .pack__items{display:block}
+html.ku-fit .module--home .screen{aspect-ratio:auto !important}
+html.ku-fit #ch06[data-part="b"] .order__side{display:grid;width:100%}
+html.ku-fit #ch06[data-part="b"] #copyForm{width:100%;max-width:none;justify-content:center;justify-self:stretch}
+html.ku-fit #ch06[data-part="b"] .pf{padding:8px 0 9px}
+html.ku-fit #ch06[data-part="b"] .pf label,html.ku-fit #ch06[data-part="b"] .pf__label{margin-bottom:5px}
+html.ku-fit #ch06[data-part="b"] .pf input[type="text"],html.ku-fit #ch06[data-part="b"] .pf textarea{padding:7px 10px;font-size:13.5px}
+html.ku-fit #ch06[data-part="b"] .pf textarea{min-height:52px;height:52px}
+html.ku-fit #ch06[data-part="b"] .pf__note{margin-top:5px;font-size:12px}
+html.ku-fit #ch06[data-part="b"] .pf__title{padding-bottom:8px}
+html.ku-fit #ch06[data-part="b"] .printer__slot{display:none}

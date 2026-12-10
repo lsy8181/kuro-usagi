@@ -169,7 +169,9 @@
       const end = foot && foot.offsetParent ? foot : stage;
       h = Math.ceil(end.getBoundingClientRect().bottom + window.scrollY) + 14;
     }
+    const was = root.classList.contains("ku-fit");
     root.classList.toggle("ku-fit", !tv.on);
+    if (was === tv.on && tv.repaint) tv.repaint();   // 모드가 바뀌면 기기 이름표를 맞춘다
     if (h !== lastH) { lastH = h; post({ type: "ku-height", h }); }
   }
   if (embedded) {
@@ -191,6 +193,67 @@
       io.observe(document.body);
     };
     tv.scrollHost = (y) => post({ type: "ku-scroll", y: Math.max(0, Math.round(y)) });
+
+    /* 휴대폰(다른 페이지 안): 채널을 한 번에 하나만 보여 주고, 위쪽 채널 칩 · 아래쪽 이전/다음 버튼으로 넘긴다.
+       전부 이어 붙이면 바깥 페이지가 지나치게 길어지기 때문이다. */
+    /* 긴 채널은 두 칸으로 나눈다 (part a / b — 무엇을 보일지는 css/responsive.css 의 ku-fit 규칙이 정한다) */
+    const SPLIT = { ch00: ["HOME", "ABOUT"], ch02: ["WORK SLOT", "PROCESS"], ch06: ["ORDER", "FORM"] };
+    const pages = [];
+    modules.forEach((m, mi) => {
+      const names = SPLIT[m.id];
+      if (names) names.forEach((n, k) => pages.push({ m, mi, part: k ? "b" : "a", name: n }));
+      else pages.push({ m, mi, part: "a", name: m.dataset.name || m.id });
+    });
+    const nav = document.createElement("nav");
+    nav.className = "fitnav"; nav.setAttribute("aria-label", "채널");
+    nav.innerHTML = pages.map((pg, i) => '<button type="button" class="fitnav__b" data-fit="' + i + '"><i>' + String(i + 1).padStart(2, "0") + "</i>" + pg.name + "</button>").join("");
+    const pager = document.createElement("div");
+    pager.className = "fitpager";
+    const host = $(".channels"), foot = $(".site-foot");
+    host.insertBefore(nav, host.firstChild);
+    if (foot && foot.parentNode === host) host.insertBefore(pager, foot); else host.appendChild(pager);
+    let page = 0;
+    function paint() {
+      const cur = pages[page];
+      modules.forEach((m) => { m.classList.toggle("is-page", m === cur.m); m.removeAttribute("data-part"); });
+      cur.m.setAttribute("data-part", cur.part);
+      const nm = cur.m.querySelector(".module__name");
+      if (nm) nm.textContent = root.classList.contains("ku-fit") ? cur.name : (cur.m.dataset.name || "");
+      $$(".fitnav__b", nav).forEach((b, i) => { b.setAttribute("aria-current", i === page ? "true" : "false"); });
+      const chip = nav.children[page];
+      if (chip) nav.scrollLeft = chip.offsetLeft - (nav.clientWidth - chip.offsetWidth) / 2;
+      const prev = pages[page - 1], next = pages[page + 1];
+      pager.innerHTML =
+        (prev ? '<button type="button" class="fitpager__b" data-fit="' + (page - 1) + '"><small>◀ 이전</small><b>' + prev.name + "</b></button>" : "<span></span>") +
+        (next ? '<button type="button" class="fitpager__b fitpager__b--next" data-fit="' + (page + 1) + '"><small>다음 ▶</small><b>' + next.name + "</b></button>" : "<span></span>");
+    }
+    tv.page = function (target, quiet) {
+      const i = typeof target === "string" ? pages.findIndex((pg) => pg.m.id === target) : target;
+      if (i < 0 || i >= pages.length) return;
+      page = i; idx = pages[i].mi;
+      paint();
+      lastH = -1; fitHeight();
+      if (!quiet) tv.scrollHost(0);
+    };
+    tv.repaint = paint;
+    document.addEventListener("click", (e) => {
+      if (!root.classList.contains("ku-fit")) return;
+      const b = e.target.closest("[data-fit]");
+      if (b) { tv.page(Number(b.dataset.fit)); return; }
+      const note = e.target.closest(".manual>li");                     // 주의사항: 제목을 누르면 내용이 펼쳐진다
+      if (note) { note.classList.toggle("is-open"); return; }
+      const pk = e.target.closest(".pack__name,.pack__desc");          // 패키지: 이름을 누르면 구성이 펼쳐진다
+      if (pk) {
+        const box = pk.closest("#packs"), art = pk.closest(".pack");
+        if (!box || !art) return;
+        const n = String(Array.prototype.indexOf.call(box.children, art) + 1);
+        const open = (box.dataset.open || "").split(" ").filter(Boolean);
+        const at = open.indexOf(n);
+        if (at < 0) open.push(n); else open.splice(at, 1);
+        box.dataset.open = open.join(" ");
+      }
+    });
+    paint();
   }
 
   mq.addEventListener("change", () => { if (mq.matches) enable(); else disable(); fitHeight(); });
