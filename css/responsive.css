@@ -245,3 +245,68 @@ html.tv.embedded .about__intro{grid-template-columns:minmax(0,1fr) clamp(170px,m
 /* 첫 · 마지막 채널의 끝에서는 휠이 바깥 페이지(아트머그)로 이어지게 한다.
    중간 채널에서는 js/channels.js 가 휠을 직접 잡으므로 바깥으로 새지 않는다. */
 html.tv .screen__in,html.tv .printer__feed{overscroll-behavior:auto}
+
+/* 기기가 화면에 다 들어오지 않은 동안: 안쪽 스크롤도 멈춰서 휠이 전부 바깥 페이지로 간다 */
+html.tv.ku-pass .screen__in,html.tv.ku-pass .printer__feed{overflow-y:hidden}
+html.tv .cart__btn span{display:grid}
+
+/* ---------- 다른 페이지 안 + 채널 모드를 못 쓰는 경우 (휴대폰 · 좁은 칸) ----------
+   js/channels.js 가 html.ku-fit 을 붙이고, 바깥 페이지가 iframe 을 내용 높이만큼 늘린다. */
+html.ku-fit .remote,html.ku-fit .remote-fab,html.ku-fit .remote-scrim{display:none !important}
+html.ku-fit .stage{padding:16px 4px 6px}
+html.ku-fit{scroll-behavior:auto}
+/* 크게 보기 창: 길게 늘어난 iframe 한가운데가 아니라, 지금 보이는 구간에 띄운다 */
+.viewer.is-placed{position:absolute;inset:auto;left:0;right:0;top:var(--vt);height:var(--kvh);max-height:var(--kvh);margin:0 auto}
+.viewer.is-placed .viewer__stage img{max-height:calc(var(--kvh) - 330px)}
+
+/* ---------- 휴대폰 다듬기 ---------- */
+@media (max-width:640px){
+  /* HOME: 프로필 기기를 가운데로, 상태 칩은 한 줄로 */
+  .module--home .gadget{justify-self:center;max-width:230px;margin:0 auto 10px;transform:rotate(1.5deg)}
+  .about__status{width:auto;max-width:100%;white-space:nowrap;overflow:hidden;font-size:9.5px;letter-spacing:.06em}
+  .about__cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .about__cta>*{justify-content:center;text-align:center}
+
+  /* PORTFOLIO: 카드 라벨이 두 줄로 꺾이지 않게, 이름표는 카드 폭을 다 쓰게 */
+  .reel-grid{gap:22px 12px}
+  .chip__bar{gap:5px;padding:0 9px 0 8px;white-space:nowrap;overflow:hidden}
+  .chip__bar b{min-width:0;overflow:hidden;text-overflow:ellipsis;letter-spacing:.08em}
+  .chip__bar i{flex:none;letter-spacing:.02em}
+  .chip__bar em{flex:none;gap:3px}
+  .chip__bar u{width:5px;height:5px}
+  .chip__tab{right:-3px;max-width:calc(100% - 4px);gap:5px}
+  .chip__tab span{font-size:11.5px}
+  .chip__date{font-size:9px;letter-spacing:.04em}
+
+  /* DESIGN MENU: 장바구니가 제목을 가리지 않게 */
+  #ch03 .head{padding-right:104px}
+  #ch03 .head__title{font-size:34px}
+
+  /* PACKAGE: 슬라이드를 가로 화면 비율로, 폭을 다 쓰게 */
+  .pack__side{max-width:none !important}
+  .gadget--pack{max-width:none}
+  .gadget--pack .pslide__track{flex:none;min-height:0;aspect-ratio:4 / 3}
+}
+
+/* ---------- 휴대폰 간소화 ---------- */
+@media (max-width:640px){
+  /* 카테고리 칩: 작게 해서 한 개만 아랫줄로 떨어지지 않게 */
+  .keys-row{gap:8px 5px;margin-bottom:22px}
+  .keys-row .key--pill{min-height:0;padding:7px 10px 7px 9px;gap:5px;font-size:12px;letter-spacing:0}
+  .keys-row .key--pill::before{width:5px;height:5px}
+
+  /* PORTFOLIO: 한 줄에 한 개씩 */
+  .reel-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .chip__bar{gap:8px;padding:0 13px 0 11px}
+  .chip__bar b{letter-spacing:.16em}
+  .chip__bar u{width:7px;height:7px}
+  .chip__tab{right:-5px;max-width:calc(100% - 20px);gap:8px}
+  .chip__tab span{font-size:13px}
+  .chip__date{font-size:10px;letter-spacing:.12em}
+
+  /* WORK SLOT: 슬롯별 목록은 숨기고 요약만 */
+  #ch02 #slotBays{display:none}
+
+  /* HOME · PACKAGE: 기기 그림은 숨김 */
+  .module--home #aboutFig,#ch04 .pack__side{display:none !important}
+}

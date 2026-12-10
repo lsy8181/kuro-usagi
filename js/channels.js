@@ -156,6 +156,44 @@
   window.KU.tv = tv;
   window.addEventListener("wheel", onWheel, { passive: false });
   document.addEventListener("keydown", onKey);
-  mq.addEventListener("change", () => (mq.matches ? enable() : disable()));
+  /* 다른 페이지 안(iframe)인데 채널 모드를 쓸 수 없는 경우 (휴대폰 · 좁은 칸):
+     안에서 따로 스크롤하지 않도록 내용 전체 높이를 바깥 페이지에 알려 iframe 을 그만큼 늘리게 한다.
+     바깥 페이지가 받아 주지 않으면 지금까지처럼 칸 안에서 스크롤된다. */
+  const post = (msg) => { try { window.parent.postMessage(msg, "*"); } catch (e) { /* 받지 않아도 된다 */ } };
+  let lastH = -1;
+  function fitHeight() {
+    if (!embedded) return;
+    let h = 0;
+    if (!tv.on) {
+      const foot = $(".site-foot"), stage = $(".stage");
+      const end = foot && foot.offsetParent ? foot : stage;
+      h = Math.ceil(end.getBoundingClientRect().bottom + window.scrollY) + 14;
+    }
+    root.classList.toggle("ku-fit", !tv.on);
+    if (h !== lastH) { lastH = h; post({ type: "ku-height", h }); }
+  }
+  if (embedded) {
+    if ("ResizeObserver" in window) new ResizeObserver(fitHeight).observe(document.body);
+    window.addEventListener("load", fitHeight);
+    window.addEventListener("resize", fitHeight);
+    /* 바깥 페이지가 늦게 듣기 시작해도 놓치지 않도록: 몇 번 더 보내고, 바깥에서 부르면 다시 보낸다 */
+    const resend = () => { lastH = -1; fitHeight(); };
+    [400, 1200, 3000].forEach((t) => setTimeout(resend, t));
+    window.addEventListener("message", (e) => { if (e.source === window.parent && e.data && e.data.type === "ku-host") resend(); });
+    /* 길게 늘어난 iframe 안에서, 지금 실제로 보이는 구간을 알아낸다 (크게 보기 창을 그 자리에 띄우려고) */
+    tv.visible = function (done) {
+      if (!("IntersectionObserver" in window)) { done(null); return; }
+      const io = new IntersectionObserver((es) => {
+        io.disconnect();
+        const r = es[0].intersectionRect;
+        done(r && r.height > 40 ? { top: r.top + window.scrollY, height: r.height } : null);
+      });
+      io.observe(document.body);
+    };
+    tv.scrollHost = (y) => post({ type: "ku-scroll", y: Math.max(0, Math.round(y)) });
+  }
+
+  mq.addEventListener("change", () => { if (mq.matches) enable(); else disable(); fitHeight(); });
   if (mq.matches) enable();
+  fitHeight();
 })();

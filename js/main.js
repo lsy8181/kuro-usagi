@@ -21,6 +21,7 @@
     if (window.KU.tv && window.KU.tv.on) { window.KU.tv.show(id); return; }   // 채널 모드
     const top = id === "ch00" ? 0 : target.getBoundingClientRect().top + window.scrollY - 16;
     window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
+    if (window.KU.tv && window.KU.tv.scrollHost) window.KU.tv.scrollHost(top);   // iframe 이 길게 늘어난 경우: 바깥 페이지가 대신 움직인다
     if (!reduced && !(opts && opts.quiet)) {
       target.classList.remove("is-tuning");
       void target.offsetWidth;
