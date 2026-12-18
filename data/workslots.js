@@ -17,7 +17,7 @@
 window.KU_DATA = window.KU_DATA || {};
 
 KU_DATA.workslots = {
-  updated: "2026-11-29",      // 최근 업데이트 날짜 "YYYY-MM-DD"
+  updated: "2026-12-18",      // 최근 업데이트 날짜 "YYYY-MM-DD"
 
   /* 월 카드는 방문한 날짜 기준으로 "이번 달부터 monthsShown 개월"이 자동으로 표시됩니다.
      달이 바뀌면 지난 달은 사라지고 맨 오른쪽에 새 달이 생깁니다. (11월이 끝나면 12월 ~ 4월)
@@ -25,5 +25,8 @@ KU_DATA.workslots = {
      예약 · 작업 중인 슬롯이 생긴 달만 months 에 적으면 됩니다. */
   monthsShown: 5,
   slotsPerMonth: 6,
-  months: []
+  months: [
+    { month: "2026-12", slots: [{ status: "reserved" }, { status: "reserved" }, { status: "reserved" }, { status: "reserved" }, { status: "reserved" }, { status: "reserved" }] },
+    { month: "2027-01", slots: [{ status: "reserved" }, { status: "reserved" }, { status: "available" }, { status: "available" }, { status: "available" }, { status: "available" }] }
+  ]
 };
